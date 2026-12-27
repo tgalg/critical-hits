@@ -71,6 +71,13 @@
       "when": 1792393117962,
       "tag": "0009_one_off_jobs",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798369204950,
+      "tag": "0010_wrapped_events",
+      "breakpoints": true
     }
   ]
 }
