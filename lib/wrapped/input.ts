@@ -21,7 +21,12 @@ export function parseProfileInput(raw: string): ProfileRef | null {
     if (type.toLowerCase() === "profiles") {
       return ID64.test(value) ? { kind: "id64", value } : null;
     }
-    text = decodeURIComponent(value);
+    try {
+      text = decodeURIComponent(value);
+    } catch {
+      // Malformed percent encoding, such as /id/%oops.
+      return null;
+    }
   } else if (/[/.:]/.test(text)) {
     // Some other URL or domain: not a Steam profile.
     return null;

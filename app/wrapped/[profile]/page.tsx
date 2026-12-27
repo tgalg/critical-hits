@@ -357,7 +357,8 @@ export default async function WrappedResult({ params }: Props) {
           Steam only shares each game&apos;s lifetime hours and the last time
           you played it, so &quot;played in {wrapped.year}&quot; means games you
           last played this year. Games played before 2009, or only through
-          family sharing, can show as never launched.
+          family sharing, can show as never launched. In January, games you
+          played since New Year count too.
         </p>
         <p>Not affiliated with Valve or Steam.</p>
       </footer>

@@ -45,6 +45,17 @@ describe("computeWrapped", () => {
     expect(wrapped.gotAway?.appid).toBe(2);
   });
 
+  it("counts December games replayed in January toward last year", () => {
+    const january = Date.parse("2027-01-05T12:00:00Z");
+    const wrapped = computeWrapped(
+      library([game(1, 20, "2027-01-02"), game(2, 20, "2025-06-01")]),
+      january,
+    );
+    expect(wrapped.year).toBe(2026);
+    expect(wrapped.playedThisYear.map((g) => g.appid)).toEqual([1]);
+    expect(wrapped.archetype.title).not.toBe("The Ghost");
+  });
+
   it("finds games dropped this year", () => {
     const wrapped = computeWrapped(
       library([

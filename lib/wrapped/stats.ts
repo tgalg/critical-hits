@@ -4,7 +4,10 @@ import type { Library, SteamGame } from "@/lib/wrapped/types";
 // minutes in the last two weeks and the last time it was played. Steam has
 // no hours per year, so year claims are only about which games were last
 // played this year (a game played this year always has its last session
-// this year) and never about hours spent this year.
+// this year) and never about hours spent this year. In January the wrap is
+// still about last year, but a game played in December and again this month
+// now shows a January date, so the window runs up to today. That can count a
+// game first played in January, which the page's footnote admits.
 
 const DAY = 24 * 60 * 60;
 // A game you put 2 to 30 hours into and haven't touched in this long.
@@ -118,8 +121,8 @@ function pickArchetype(input: {
 export function computeWrapped(library: Library, now: number): Wrapped {
   const year = wrapYear(now);
   const yearStart = Date.UTC(year, 0, 1) / 1000;
-  const yearEnd = Date.UTC(year + 1, 0, 1) / 1000;
   const nowSeconds = now / 1000;
+  const yearEnd = Math.max(Date.UTC(year + 1, 0, 1) / 1000, nowSeconds + 1);
   const games = library.games;
 
   const owned = games.length;

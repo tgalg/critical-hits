@@ -33,5 +33,6 @@ describe("parseProfileInput", () => {
     expect(parseProfileInput("https://steam-community.ru/id/gaben")).toBeNull();
     expect(parseProfileInput("steamcommunity.com/profiles/123")).toBeNull();
     expect(parseProfileInput("has spaces")).toBeNull();
+    expect(parseProfileInput("steamcommunity.com/id/%oops")).toBeNull();
   });
 });
