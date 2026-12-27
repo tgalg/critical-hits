@@ -95,3 +95,8 @@
     display: none;
   }
 }
+
+/* Standalone pages, such as the Steam roast at /wrapped, hide the site header. */
+body:has([data-standalone]) > header {
+  display: none;
+}

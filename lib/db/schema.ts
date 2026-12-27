@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  bigserial,
   boolean,
   check,
   date,
@@ -433,3 +434,17 @@ export const oneOffJobs = pgTable("one_off_jobs", {
   name: text("name").primaryKey(),
   ranAt: createdAt(),
 });
+
+// Anonymous counts for the Steam roast test page (/wrapped): one row per
+// lookup, failed lookup or share. subject is a salted hash of the Steam id,
+// so repeat visitors can be counted without storing who they are.
+export const wrappedEvents = pgTable(
+  "wrapped_events",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    kind: text("kind").notNull(),
+    subject: text("subject"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("wrapped_events_created_idx").on(t.createdAt)],
+);

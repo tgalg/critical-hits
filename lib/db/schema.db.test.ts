@@ -79,6 +79,7 @@ describe.skipIf(!hasTestDatabase)("database schema", () => {
       "sync_cursors",
       "users",
       "verifications",
+      "wrapped_events",
     ]);
   });
 
