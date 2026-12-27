@@ -157,11 +157,7 @@ export default async function WrappedResult({ params }: Props) {
           </ol>
         )}
         <ProfileForm
-          defaultValue={
-            result.reason === "invalid"
-              ? undefined
-              : decodeURIComponent(profile)
-          }
+          defaultValue={result.reason === "invalid" ? undefined : profile}
         />
       </main>
     );

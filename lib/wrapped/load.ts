@@ -14,8 +14,9 @@ export type WrappedResult =
 // so it is cached per request.
 export const loadWrapped = cache(
   async (slug: string): Promise<WrappedResult> => {
-    const decoded = decodeURIComponent(slug);
-    const ref = decoded === "sample" ? "sample" : parseProfileInput(decoded);
+    // Route params arrive already decoded, so decoding again would turn a
+    // literal "%" into an error.
+    const ref = slug === "sample" ? "sample" : parseProfileInput(slug);
     if (!ref) return { ok: false, reason: "invalid" };
     const result = await loadLibrary(ref);
     if (!result.ok) return result;
